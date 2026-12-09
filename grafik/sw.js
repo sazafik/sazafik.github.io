@@ -1,5 +1,5 @@
 // Offline support: the page and the last schedule stay available without internet.
-const C = 'grafik-v3';
+const C = 'grafik-v4';
 const DATA = './data.json';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(C).then(c => c.addAll(['./', DATA, './manifest.webmanifest', './icon-192.png'])));
