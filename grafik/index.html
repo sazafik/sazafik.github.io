@@ -275,7 +275,7 @@ if(mine.length===1){bigAnswer(mine[0]);const fw=document.getElementById('fw');fw
 setInterval(()=>{drawAll();drawMine();if(last&&!ans.contains(document.activeElement))bigAnswer(last)},30000);
 }
 (async()=>{let d=null;try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(r.ok)d=await r.json()}catch(e){}start(d&&Array.isArray(d.queues)&&d.queues.length?d:EMB)})();
-if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.hostname.endsWith('github.io')){const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
 }
 </script>
 </body>
