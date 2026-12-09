@@ -147,7 +147,7 @@ button,input,textarea{font:inherit;color:inherit}
 .mn{font-size:15px;color:var(--mute);margin:8px 0 0}
 @media print{
   body{background:#fff;color:#000;zoom:1!important}
-  header,#mine,.band:not(#ans),footer,.acts,.addm,.calnote,.cp,.now,.hrs li em,.warn{display:none!important}
+  header,#mine,.band:not(#ans),footer,.acts,.addm,.calnote,.cp,.now,.hrs li em,.warn,.spk,.xtra,details.hs{display:none!important}
   #ans{display:block!important;padding:0!important}
   .big{border:3px solid #000}
   .big .hd{background:#fff}
@@ -155,6 +155,20 @@ button,input,textarea{font:inherit;color:inherit}
   .hrs li{background:#fff;border:2px solid #000;color:#000!important;outline:0!important;font-size:30px;font-weight:600!important}
   .pr{display:block;font-size:18px;color:#000}
 }
+.nrow{display:flex;gap:16px;align-items:center}
+.bulb{width:clamp(56px,14vw,76px);height:auto;flex:none}
+.big .hd .ad{display:flex;flex-direction:column;gap:2px}
+.big .hd .ad .lb{font-size:20px;color:var(--ink)}
+.big .hd .ad .st{font-size:24px;color:var(--ink);line-height:1.2}
+.spk{padding:16px 22px 0}
+.spk .btn{width:100%;display:flex;gap:10px;align-items:center;justify-content:center;min-height:60px;font-size:20px}
+details.hs{margin-top:12px;font-size:16px;color:var(--mute)}
+details.hs summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+details.xtra{margin:0 22px 22px;border:2px solid var(--line);border-radius:14px}
+details.xtra summary{cursor:pointer;padding:12px 16px;min-height:52px;font-weight:600;font-size:18px;display:flex;align-items:center}
+details.xtra .acts{padding:0 16px 14px}
+details.xtra .calnote{margin:0 16px 14px}
+details.xtra .cp{padding:0 16px 14px}
 .msg{border-radius:18px;padding:20px 22px;background:var(--card);border:2px solid var(--line)}
 .msg h2{font-size:25px;margin-bottom:8px}
 .msg p{margin:0 0 10px}
@@ -218,7 +232,7 @@ const EMB={"queues": [{"q": 1, "times": [["08:00", "11:00"], ["14:00", "17:00"]]
 const SITE='https://sazafik.github.io/grafik/';
 const L={
 uk:{h1a:'Коли не буде',h1b:'світла?',intro:'Графік відключень, м. Херсон. Напишіть свою адресу — і побачите відповідь.',bigtext:'Великий шрифт',
- lst:'Назва вулиці',phst:'Наприклад: Ушакова',hst:'Можна українською або російською, стару чи нову назву, або лише частину слова. Оберіть вулицю зі списку, що з’явиться.',
+ lst:'Назва вулиці',phst:'Наприклад: Ушакова',hst:'Можна написати все разом, наприклад «вул. Ушакова 50». Можна російською, стару чи нову назву.',
  lhn:'Номер будинку',phhn:'Наприклад: 50',go:'Показати',
  upd:d=>`Дані з сайту Херсонобленерго. Графік востаннє змінився: ${d}.`,updf:'Дані з файлу ГПВ Херсонобленерго.',
  addr:'Адреса:',saved:'Ваша збережена адреса:',link:'Черга з посилання',house:'будинок №',yq:'Ваша черга',sub:'підчерга',
@@ -227,6 +241,7 @@ uk:{h1a:'Коли не буде',h1b:'світла?',intro:'Графік від�
  sched:'За графіком:',honest:'Графік діє лише тоді, коли енергетики оголошують відключення. Чи будуть відключення сьогодні — дивіться новини Херсонобленерго:',printUrl:'Графік онлайн:',
  mine:'Мої адреси',mineN:'Натисніть на адресу, щоб побачити години. ✕ — прибрати.',add:'Додати до моїх адрес',added:'✓ Ця адреса є в «Моїх адресах»',lab:'Як підписати (необов’язково):',labph:'Наприклад: Бабуся',del:'Видалити',
  cal:'Нагадування в календар',calN:'«Нагадування в календар» додасть у календар телефону щоденні події з нагадуванням за 15 хвилин до вимкнення. Якщо графік зміниться — видаліть їх і додайте знову.',print:'Роздрукувати',calTitle:q=>`Немає світла (черга ${q})`,calDesc:'За графіком ГПВ Херсонобленерго.',
+ speak:'Прочитати вголос',stop:'Зупинити',more:'Ще: поділитися, календар, друк',houses:'Які будинки цієї вулиці в цій черзі',hw:['година','години','годин'],mw:['хвилина','хвилини','хвилин'],
  keep:'Запам’ятати мою адресу',kept:'Збережено ✓ Наступного разу побачите одразу',forget:'Забути адресу',again:'Шукати іншу адресу',copy:'Скопіювати для Viber',copied:'Скопійовано ✓ Вставте в Viber або Telegram',share:'Посилання на мою чергу',shared:'Посилання скопійовано ✓',manual:'Не вдалося скопіювати автоматично. Виділіть текст нижче і скопіюйте:',
  copyTxt:(q,sub,ad,list,url)=>`Світло, Херсон. Черга ${q} (${sub})${ad?`, ${ad}`:''}.\nЗа графіком світла немає: ${list}.\nГрафік: ${url}`,
  needSt:'Напишіть назву вулиці',needSt2:'Хоча б 3 літери, наприклад «Ушак».',nf:'Такої вулиці не знайшли',nf2:'Перевірте, як написано, або напишіть лише частину назви — наприклад «Кулик». Можна спробувати стару назву вулиці.',
@@ -237,7 +252,7 @@ uk:{h1a:'Коли не буде',h1b:'світла?',intro:'Графік від�
  ins:'<ol><li><b>Android (Chrome):</b> натисніть ⋮ угорі праворуч → «Додати на головний екран».</li><li><b>iPhone (Safari):</b> натисніть «Поділитися» (квадрат зі стрілкою) → «На екран “Додому”».</li><li><b>Комп’ютер:</b> натисніть Ctrl+D, щоб додати в закладки.</li></ol><p>Після першого відкриття сторінка працює і без інтернету — з останнім збереженим графіком.</p>',
  call:'Питання щодо відключень — телефонуйте в Херсонобленерго:',or:'або',off:'Офіційний файл:'},
 ru:{h1a:'Когда не будет',h1b:'света?',intro:'График отключений, г. Херсон. Напишите свой адрес — и увидите ответ.',bigtext:'Крупный шрифт',
- lst:'Название улицы',phst:'Например: Ушакова',hst:'Можно по-русски или по-украински, старое или новое название, или только часть слова. Выберите улицу из списка, который появится.',
+ lst:'Название улицы',phst:'Например: Ушакова',hst:'Можно написать всё вместе, например «ул. Ушакова 50». Можно по-русски, старое или новое название.',
  lhn:'Номер дома',phhn:'Например: 50',go:'Показать',
  upd:d=>`Данные с сайта Херсоноблэнерго. График последний раз менялся: ${d}.`,updf:'Данные из файла ГПВ Херсоноблэнерго.',
  addr:'Адрес:',saved:'Ваш сохранённый адрес:',link:'Очередь из ссылки',house:'дом №',yq:'Ваша очередь',sub:'подочередь',
@@ -246,6 +261,7 @@ ru:{h1a:'Когда не будет',h1b:'света?',intro:'График от�
  sched:'По графику:',honest:'График действует только тогда, когда энергетики объявляют отключения. Будут ли отключения сегодня — смотрите новости Херсоноблэнерго:',printUrl:'График онлайн:',
  mine:'Мои адреса',mineN:'Нажмите на адрес, чтобы увидеть часы. ✕ — убрать.',add:'Добавить в мои адреса',added:'✓ Этот адрес есть в «Моих адресах»',lab:'Как подписать (необязательно):',labph:'Например: Бабушка',del:'Удалить',
  cal:'Напоминание в календарь',calN:'«Напоминание в календарь» добавит в календарь телефона ежедневные события с напоминанием за 15 минут до отключения. Если график изменится — удалите их и добавьте заново.',print:'Распечатать',calTitle:q=>`Нет света (очередь ${q})`,calDesc:'По графику ГПВ Херсоноблэнерго.',
+ speak:'Прочитать вслух',stop:'Остановить',more:'Ещё: поделиться, календарь, печать',houses:'Какие дома этой улицы в этой очереди',hw:['час','часа','часов'],mw:['минута','минуты','минут'],
  keep:'Запомнить мой адрес',kept:'Сохранено ✓ В следующий раз увидите сразу',forget:'Забыть адрес',again:'Искать другой адрес',copy:'Скопировать для Viber',copied:'Скопировано ✓ Вставьте в Viber или Telegram',share:'Ссылка на мою очередь',shared:'Ссылка скопирована ✓',manual:'Не получилось скопировать автоматически. Выделите текст ниже и скопируйте:',
  copyTxt:(q,sub,ad,list,url)=>`Свет, Херсон. Очередь ${q} (${sub})${ad?`, ${ad}`:''}.\nПо графику света нет: ${list}.\nГрафик: ${url}`,
  needSt:'Напишите название улицы',needSt2:'Хотя бы 3 буквы, например «Ушак».',nf:'Такую улицу не нашли',nf2:'Проверьте написание или напишите только часть названия — например «Кулик». Можно попробовать старое название улицы.',
@@ -258,6 +274,7 @@ ru:{h1a:'Когда не будет',h1b:'света?',intro:'График от�
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
 let lang=store.get('gpv-lang')||'uk';
 const T=(k,...a)=>{const v=L[lang][k];return typeof v==='function'?v(...a):v};
+const pl=(n,f)=>{const a=n%10,b=n%100;return f[(a===1&&b!==11)?0:(a>=2&&a<=4&&(b<10||b>=20))?1:2]};
 
 function start(D){
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -295,7 +312,7 @@ function hasHouse(h,n){const re=/(?:^|[\s,])(\d+)([^\s,;\-]*)(?:-(\d+)|(-[^\d\s,
 /* street suggestions */
 const st=document.getElementById('st'),hn=document.getElementById('hn'),sug=document.getElementById('sug');
 let sugList=[],act=-1;
-function showSug(){const raw=st.value;if(norm(raw).length<2){hideSug();return}
+function showSug(){const raw=st.value.replace(/^(м\.?\s*)?херсон[,\s]+/i,'').replace(/^(вул(иця)?|ул(ица)?|просп(ект)?|пр-?т|пр|пров(улок)?|пер(еулок)?|бульв(ар)?|б-р|пл(оща|ощадь)?)\.?\s+/i,'').replace(/[,\s]+\d.*$/,'');if(norm(raw).length<2){hideSug();return}
   const nq=norm(raw);const m=new Map();for(const x of matchStreet(raw)){const k=x.street;if(!m.has(k))m.set(k,new Set());m.get(k).add(x.d)}
   sugList=[...m.entries()].sort((a,b)=>(norm(b[0]).startsWith(nq)-norm(a[0]).startsWith(nq))||a[0].localeCompare(b[0],'uk')).slice(0,8);act=-1;
   if(!sugList.length){hideSug();return}
@@ -303,7 +320,7 @@ function showSug(){const raw=st.value;if(norm(raw).length<2){hideSug();return}
   sug.hidden=false;st.setAttribute('aria-expanded','true');
   sug.querySelectorAll('button').forEach(b=>b.onmousedown=e=>{e.preventDefault();pick(+b.dataset.i)})}
 function hideSug(){sug.hidden=true;st.setAttribute('aria-expanded','false');act=-1}
-function pick(i){st.value=sugList[i][0];hideSug();hn.focus()}
+function pick(i){const num=(st.value.match(/[,\s]+(\d+\s*[а-яіїєa-z]?)\s*$/i)||[])[1];st.value=sugList[i][0];if(num&&!hn.value.trim())hn.value=num.replace(/\s/g,'');hideSug();hn.focus()}
 st.addEventListener('input',showSug);st.addEventListener('focus',showSug);st.addEventListener('blur',()=>setTimeout(hideSug,150));
 st.addEventListener('keydown',e=>{if(sug.hidden)return;const bs=sug.querySelectorAll('button');
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();act=(act+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs.forEach((b,i)=>b.classList.toggle('act',i===act));bs[act].scrollIntoView({block:'nearest'})}
@@ -317,7 +334,7 @@ mine=mine.filter(m=>ALL.some(x=>x.t===m.t&&x.sub===m.sub)||(!m.t&&subOf(m.sub)))
 const saveMine=()=>store.set('gpv-list',JSON.stringify(mine));
 const canFile=/github\.io$|^localhost$|^127\./.test(location.hostname);
 const ans=document.getElementById('ans');let last=null;
-async function copyText(txt,btn,okLabel){try{await navigator.clipboard.writeText(txt);btn.textContent=okLabel}catch(e){const box=ans.querySelector('.cp');box.innerHTML=`<p style="margin:0 0 6px;font-size:16px">${esc(T('manual'))}</p><textarea readonly>${esc(txt)}</textarea>`;const ta=box.querySelector('textarea');ta.focus();ta.select()}}
+async function copyText(txt,btn,okLabel){try{await navigator.clipboard.writeText(txt);btn.textContent=okLabel}catch(e){const box=ans.querySelector('.cp');const xd=ans.querySelector('.xtra');if(xd)xd.open=true;box.innerHTML=`<p style="margin:0 0 6px;font-size:16px">${esc(T('manual'))}</p><textarea readonly>${esc(txt)}</textarea>`;const ta=box.querySelector('textarea');ta.focus();ta.select()}}
 function strip(q,now){const bl=q.win.map(([s,e])=>`<i style="left:${s/14.4}%;width:${(e-s)/14.4}%"></i>`).join('');
   return `<div class="strip" aria-hidden="true"><div class="bar">${bl}<b style="left:${now/14.4}%"></b></div><div class="ax"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div></div>`}
 function icsFile(q,h){
@@ -326,19 +343,37 @@ function icsFile(q,h){
   const title=ie(T('calTitle',q.q)),desc=ie(`${h.t?h.t+'. ':''}${T('calDesc')} ${SITE}`);
   const ev=q.times.map(([a,b],i)=>['BEGIN:VEVENT',`UID:gpv-${h.sub}-${i}-${day}@sazafik.github.io`,`DTSTAMP:${day}T000000Z`,`DTSTART:${day}T${ts(a)}`,`DTEND:${toM(b)<=toM(a)?next:day}T${ts(b)}`,'RRULE:FREQ=DAILY',`SUMMARY:${title}`,`DESCRIPTION:${desc}`,'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${title}`,'TRIGGER:-PT15M','END:VALARM','END:VEVENT'].join('\r\n'));
   return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//sazafik//grafik//UK','CALSCALE:GREGORIAN',...ev,'END:VCALENDAR'].join('\r\n')}
+const bulb=on=>`<svg class="bulb" viewBox="0 0 64 64" aria-hidden="true">${on?'<g stroke="#141519" stroke-width="3.5" stroke-linecap="round"><line x1="32" y1="1" x2="32" y2="7"/><line x1="10" y1="10" x2="15" y2="15"/><line x1="54" y1="10" x2="49" y2="15"/><line x1="2" y1="30" x2="9" y2="30"/><line x1="62" y1="30" x2="55" y2="30"/></g>':''}<path d="M32 12a17 17 0 0 0-10 30.5c2 1.6 3 3.6 3 6V51h14v-2.5c0-2.4 1-4.4 3-6A17 17 0 0 0 32 12z" fill="${on?'#fff':'none'}" stroke="${on?'#141519':'#8b8f98'}" stroke-width="3.5" stroke-linejoin="round"/>${on?'':'<path d="M26 34l12 0" stroke="#8b8f98" stroke-width="3" stroke-linecap="round"/>'}<rect x="25" y="54" width="14" height="4" rx="2" fill="${on?'#141519':'#8b8f98'}"/><rect x="28" y="60" width="8" height="3" rx="1.5" fill="${on?'#141519':'#8b8f98'}"/></svg>`;
+const speakIcon='<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" style="flex:none"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const durLong=m=>{const h=Math.floor(m/60),mm=m%60;return [h?`${h} ${pl(h,T('hw'))}`:'',mm||!h?`${mm} ${pl(mm,T('mw'))}`:''].filter(Boolean).join(' ')};
+function speak(q,h,btn){const ss=window.speechSynthesis;
+  if(ss.speaking){ss.cancel();return}
+  const now=kyivNow(),s=status(q,now);
+  const txt=[`${T('yq')} ${q.q}.`,`${T('sched').replace(':','')} ${(s.off?T('noL'):T('yesL')).toLowerCase()}.`,
+    s.off?`${T('onAt')} ${tw(s.until)}${fmt(s.until)}, ${T('in')} ${durLong(s.until-now)}.`:`${T('offAt')} ${tw(s.from)}${fmt(s.from)}, ${T('in')} ${durLong(s.from-now)}.`,
+    `${T('daily')} ${q.times.map(([a,b])=>T('fromto',a,b24(b))).join(', ')}.`].join(' ');
+  const u=new SpeechSynthesisUtterance(txt);const lc=lang==='ru'?'ru':'uk';u.lang=lc==='ru'?'ru-RU':'uk-UA';u.rate=.9;
+  const v=ss.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith(lc));if(v)u.voice=v;
+  const lab=btn.querySelector('span');lab.textContent=T('stop');u.onend=u.onerror=()=>{lab.textContent=T('speak')};
+  ss.cancel();ss.speak(u)}
 function bigAnswer(h,mode){
   last={h,mode};const q=h.q?qOf(h.q):subOf(h.sub);if(!q)return;const now=kyivNow(),s=status(q,now);
   const items=q.times.map(([a,b])=>{let x=toM(a),y=toM(b);if(y<=x)y+=1440;const cur=(now>=x&&now<y)||(now+1440>=x&&now+1440<y);const past=!cur&&toM(b)>toM(a)&&y<=now;return {a,b:b24(b),cur,past}});
   const inMine=mine.find(m=>keyOf(m)===keyOf(h));
-  const adLine=mode==='link'?T('link'):`${inMine&&inMine.label?`<b style="color:var(--ink)">${esc(inMine.label)}</b><br>`:''}${T('addr')} ${esc(h.t)}${h.num?` — ${T('house')} ${esc(h.num)}`:''}${h.d?`<br>${esc(h.d)}`:''}`;
+  const nice=h.street?`${h.street}${h.num?', '+h.num:''}`:h.t;
+  const adLine=mode==='link'?T('link'):`${inMine&&inMine.label?`<b class="lb">${esc(inMine.label)}</b>`:''}<b class="st">${esc(nice)}</b><span>${esc(h.d||'')}</span>`;
   ans.innerHTML=`<div class="big"><div class="hd"><div class="ad">${adLine}</div>
   <div class="qbig"><span class="lbl">${T('yq')}</span><span class="num">${q.q}</span><span class="sub">${T('sub')} ${esc(h.sub)}</span></div></div>
-  <div class="now ${s.off?'off':'on'}"><div class="k">${T('sched')}</div><div class="w">${s.off?T('noL'):T('yesL')}</div>
+  <div class="now ${s.off?'off':'on'}"><div class="nrow">${bulb(!s.off)}<div><div class="k">${T('sched')}</div><div class="w">${s.off?T('noL'):T('yesL')}</div>
   <div class="t">${s.off?`${T('onAt')} ${tw(s.until)}<b>${fmt(s.until)}</b>`:`${T('offAt')} ${tw(s.from)}<b>${fmt(s.from)}</b>, ${T('till')} ${fmt(s.to)}`}</div>
-  <div class="c">${T('in')} ${dur((s.off?s.until:s.from)-now)}</div>${strip(q,now)}</div>
-  <div class="hrs"><h3>${T('daily')}</h3><ul>${items.map(i=>`<li class="${i.cur?'cur':i.past?'past':''}">${T('fromto',i.a,i.b)}${i.cur?`<em>${T('cur')}</em>`:i.past?`<em>${T('past')}</em>`:''}</li>`).join('')}</ul><p>${T('tot',q.hours)}</p><p class="warn">${T('honest')} <a href="https://ksoe.com.ua/">ksoe.com.ua</a></p><p class="pr">${T('printUrl')} ${SITE.replace('https://','')}</p></div>
+  <div class="c">${T('in')} ${dur((s.off?s.until:s.from)-now)}</div></div></div>${strip(q,now)}</div>
+  ${'speechSynthesis' in window?`<div class="spk"><button class="btn pri" type="button" id="spk">${speakIcon}<span>${T('speak')}</span></button></div>`:''}
+  <div class="hrs"><h3>${T('daily')}</h3><ul>${items.map(i=>`<li class="${i.cur?'cur':i.past?'past':''}">${T('fromto',i.a,i.b)}${i.cur?`<em>${T('cur')}</em>`:i.past?`<em>${T('past')}</em>`:''}</li>`).join('')}</ul><p>${T('tot',q.hours)}</p><p class="warn">${T('honest')} <a href="https://ksoe.com.ua/">ksoe.com.ua</a></p><p class="pr">${T('printUrl')} ${SITE.replace('https://','')}</p>
+  ${h.houses?`<details class="hs"><summary>${T('houses')}</summary><p>${esc(h.t)}</p></details>`:''}</div>
   ${mode==='link'?'':inMine?`<div class="addm done">${T('added')}</div>`:`<div class="addm"><label for="lab">${T('lab')}</label><div class="row"><input id="lab" maxlength="30" placeholder="${T('labph')}"><button class="btn pri" type="button" id="add">${T('add')}</button></div></div>`}
-  <div class="acts"><button class="btn" type="button" id="copy">${T('copy')}</button><button class="btn" type="button" id="share">${T('share')}</button>${canFile?`<button class="btn" type="button" id="cal">${T('cal')}</button><button class="btn" type="button" id="prn">${T('print')}</button>`:''}<button class="btn" type="button" id="again">${T('again')}</button></div>${canFile?`<p class="calnote">${T('calN')}</p>`:''}<div class="cp"></div></div>`;
+  <div class="acts"><button class="btn" type="button" id="again">${T('again')}</button></div>
+  <details class="xtra"><summary>${T('more')}</summary><div class="acts"><button class="btn" type="button" id="copy">${T('copy')}</button><button class="btn" type="button" id="share">${T('share')}</button>${canFile?`<button class="btn" type="button" id="cal">${T('cal')}</button><button class="btn" type="button" id="prn">${T('print')}</button>`:''}</div>${canFile?`<p class="calnote">${T('calN')}</p>`:''}<div class="cp"></div></details></div>`;
+  const sp=document.getElementById('spk');if(sp)sp.onclick=()=>speak(q,h,sp);
   const url=SITE+'#c'+h.sub.replace('.','-');
   const ad=document.getElementById('add');if(ad)ad.onclick=()=>{const lb=document.getElementById('lab').value.trim();mine=mine.filter(m=>keyOf(m)!==keyOf(h));mine.unshift({...h,label:lb});mine=mine.slice(0,8);saveMine();drawMine();bigAnswer(h,'found')};
   const cb=document.getElementById('copy');cb.onclick=()=>copyText(T('copyTxt',q.q,h.sub,h.t?`${h.t}${h.num?` (${T('house')} ${h.num})`:''}`:'',q.times.map(([a,b])=>`${a}–${b24(b)}`).join(', '),url),cb,T('copied'));
@@ -361,8 +396,13 @@ function options(title,text,list){
   ans.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{bigAnswer(list[+b.dataset.i],'found');ans.scrollIntoView({behavior:'smooth',block:'start'})});
 }
 function note(t1,t2){last=null;ans.innerHTML=`<div class="msg"><h2>${esc(t1)}</h2><p>${esc(t2)}</p></div>`}
+function cleanAddr(){
+  let v=st.value.trim().replace(/^(м\.?\s*)?херсон[,\s]+/i,'').replace(/^(вул(иця)?|ул(ица)?|просп(ект)?|пр-?т|пр|пров(улок)?|пер(еулок)?|бульв(ар)?|б-р|пл(оща|ощадь)?|узв(із)?|туп(ик)?|шосе|шоссе|мікрорайон|мкр)\.?\s+/i,'');
+  const m=v.match(/^(.{3,}?)[,\s]+(?:буд(инок)?\.?|дом|д\.)?\s*(\d+)\s*([а-яіїєa-z])?\b(?:.*)$/i);
+  if(m&&!hn.value.trim()){v=m[1].replace(/[,\s]+$/,'');hn.value=m[3]+(m[4]||'')}
+  if(v!==st.value)st.value=v}
 function find(){
-  const hv=hn.value.trim();hideSug();
+  cleanAddr();const hv=hn.value.trim();hideSug();
   if(norm(st.value).length<3){note(T('needSt'),T('needSt2'));return}
   const hits=matchStreet(st.value);
   if(!hits.length){note(T('nf'),T('nf2'));return}
